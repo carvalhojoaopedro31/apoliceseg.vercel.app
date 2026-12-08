@@ -1,7 +1,2 @@
 .vercel
 .env*
-
-# Videos finais (pesados) nao vao pro git/deploy
-Videos-Editados/**/*.mp4
-Videos-Editados/**/*.mov
-Videos-Editados/**/*.webm
