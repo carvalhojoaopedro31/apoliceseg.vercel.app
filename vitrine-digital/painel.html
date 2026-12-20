@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meu painel</title>
+<meta name="claude:search" content="Painel privado para um prestador de serviços controlar clientes, mensalidades, cobranças e pagamentos, com resumo do mês, lista de atrasados e botão de cobrança pelo WhatsApp. Inclui um consultor que tira dúvidas de contabilidade (MEI, impostos, nota fiscal) e de leis (contratos, consumidor, trabalhista). Parece um CRM simples ou sistema financeiro de pequena empresa.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fd,#0a0d18);--card:light-dark(#fff,#111733);--ink:light-dark(#0b0b0f,#eef0f8);--mute:light-dark(#566079,#a3abc4);--line:light-dark(#dde3f5,#252f58);--co:#1240e0;--ok:#138a4b;--bad:#d4380d;--warn:#b7791f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;margin:0;line-height:1.1}
+header{background:var(--co);color:#fff}
+.w{max-width:1240px;margin:0 auto;padding:0 16px}
+header .w{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-block:14px}
+header h1{font-size:22px;margin-right:auto}
+#sync{font-size:13px;opacity:.85}
+nav{display:flex;gap:4px;overflow-x:auto;background:var(--co);padding:0 16px 10px;max-width:1240px;margin:0 auto}
+nav button{flex:none;background:none;border:0;color:#dfe6ff;font:600 15px Inter;padding:10px 16px;border-radius:8px;cursor:pointer;min-height:44px}
+nav button[aria-selected=true]{background:#fff;color:var(--co)}
+main{padding:22px 0 60px}
+.v{display:none}.v.on{display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.k span{color:var(--mute);font-size:14px}
+.k b{display:block;font:700 28px "Space Grotesk";margin-top:4px}
+.k.bad b{color:var(--bad)}.k.ok b{color:var(--ok)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:16px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.bar h2{font-size:20px;margin-right:auto}
+button,.btn{font:600 14px Inter;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.pri{background:var(--co);border-color:var(--co);color:#fff}
+.sm{min-height:36px;padding:0 10px;font-size:13px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ff5a1f;outline-offset:2px}
+input,select,textarea{font:16px Inter;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n{text-align:right;white-space:nowrap}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.p-ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.p-bad{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+.p-wait{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.p-off{background:var(--line);color:var(--mute)}
+.empty{color:var(--mute);padding:20px 4px}
+.bars div{display:grid;grid-template-columns:70px minmax(0,1fr) 110px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.bars i{display:block;height:14px;border-radius:4px;background:var(--co)}
+.bars s{text-decoration:none;text-align:right;color:var(--mute)}
+dialog{border:0;border-radius:16px;padding:0;width:min(560px,94vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog form{display:grid;gap:12px;padding:22px}
+label{display:grid;gap:5px;font-weight:600;font-size:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:6px}
+.chat{display:grid;gap:12px;max-height:60vh;overflow:auto;padding:4px}
+.msg{padding:12px 14px;border-radius:12px;max-width:85%;white-space:pre-wrap}
+.me{background:var(--co);color:#fff;justify-self:end}
+.ai{background:var(--bg);border:1px solid var(--line)}
+.src{font-size:13px;color:var(--mute);margin-top:6px}
+.src a{color:var(--co)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button[aria-pressed=true]{background:var(--co);color:#fff;border-color:var(--co)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+@media(max-width:700px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:13px}.stack td:empty{display:none}.acts{justify-content:flex-start}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="w"><h1>Meu painel</h1><span id="sync">Conectando…</span></div>
+<nav role="tablist" id="tabs">
+  <button role="tab" data-v="resumo" aria-selected="true">Resumo</button>
+  <button role="tab" data-v="clientes">Clientes</button>
+  <button role="tab" data-v="cobrancas">Cobranças</button>
+  <button role="tab" data-v="consultor">Contador e jurídico</button>
+</nav></header>
+
+<main class="w">
+<section class="v on" id="resumo">
+  <div class="kpis" id="kpis"></div>
+  <div class="panel"><div class="bar"><h2>Vencendo e atrasadas</h2><button class="pri" data-go="cobrancas">Ver todas</button></div><div id="prox"></div></div>
+  <div class="panel"><div class="bar"><h2>Recebido por mês</h2></div><div class="bars" id="bars"></div></div>
+</section>
+
+<section class="v" id="clientes">
+  <div class="panel">
+    <div class="bar"><h2>Clientes</h2><input id="qc" placeholder="Buscar cliente" style="max-width:240px"><button class="pri" id="novoC">Novo cliente</button></div>
+    <div id="listC"></div>
+  </div>
+</section>
+
+<section class="v" id="cobrancas">
+  <div class="panel">
+    <div class="bar"><h2>Cobranças</h2>
+      <select id="fc" style="max-width:180px"><option value="abertas">Em aberto</option><option value="atrasadas">Atrasadas</option><option value="pagas">Pagas</option><option value="todas">Todas</option></select>
+      <button id="gerar">Gerar mensalidades do mês</button><button class="pri" id="novaB">Nova cobrança</button></div>
+    <div id="listB"></div>
+  </div>
+</section>
+
+<section class="v" id="consultor">
+  <div class="panel">
+    <div class="bar"><h2>Pergunte</h2>
+      <div class="seg" id="modo"><button aria-pressed="true" data-m="contador">Contador</button><button aria-pressed="false" data-m="juridico">Jurídico</button></div></div>
+    <div class="chips" id="sug"></div>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <form id="ask" style="display:flex;gap:8px;margin-top:12px"><input id="q" placeholder="Escreva sua dúvida"><button class="pri">Enviar</button></form>
+    <p class="note" id="aiNote">Orientação para você entender e se preparar. Contrato padrão, impostos em dúvida e conflitos com cliente: confirme com contador ou advogado.</p>
+  </div>
+</section>
+</main>
+
+<dialog id="dC"><form method="dialog" id="fC">
+  <h3 id="tC">Cliente</h3>
+  <div class="two"><label>Nome<input id="c_nome" required></label><label>Negócio<input id="c_negocio"></label></div>
+  <div class="two"><label>WhatsApp<input id="c_fone" type="tel" placeholder="15999999999"></label><label>E-mail<input id="c_email" type="email"></label></div>
+  <div class="two"><label>Serviço<select id="c_plano"><option>Site institucional</option><option>Página de vendas</option><option>Loja ou catálogo</option><option>Aplicativo</option><option>Agenda online</option><option>Outro</option></select></label>
+  <label>Situação<select id="c_status"><option>Ativo</option><option>Em negociação</option><option>Pausado</option><option>Encerrado</option></select></label></div>
+  <div class="two"><label>Mensalidade (R$)<input id="c_mensal" type="number" step="0.01" min="0"></label><label>Dia do vencimento<input id="c_dia" type="number" min="1" max="28"></label></div>
+  <label>Observações<textarea id="c_obs" rows="2"></textarea></label>
+  <div class="row"><button value="x" formnovalidate>Cancelar</button><button class="pri" value="ok">Salvar</button></div>
+</form></dialog>
+
+<dialog id="dB"><form method="dialog" id="fB">
+  <h3>Cobrança</h3>
+  <label>Cliente<select id="b_cli" required></select></label>
+  <label>Descrição<input id="b_desc" placeholder="Ex.: Entrada do projeto, Mensalidade 01/2027"></label>
+  <div class="two"><label>Valor (R$)<input id="b_valor" type="number" step="0.01" min="0" required></label><label>Vencimento<input id="b_venc" type="date" required></label></div>
+  <div class="row"><button value="x" formnovalidate>Cancelar</button><button class="pri" value="ok">Salvar</button></div>
+</form></dialog>
+
+<script>
+{
+const $ = i => document.getElementById(i);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl = n => (+n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const pad = n => String(n).padStart(2,'0');
+const today = () => { const d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); };
+const ym = s => s.slice(0,7);
+const brDate = s => s ? s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4) : '';
+const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+let C = {}, B = {}, db = null;
+
+/* ---------- armazenamento ---------- */
+const local = {
+  load(){ try{ const d=JSON.parse(localStorage.getItem('painel')||'{}'); C=d.C||{}; B=d.B||{}; }catch{} },
+  save(){ try{ localStorage.setItem('painel',JSON.stringify({C,B})); }catch{} }
+};
+const put = async (col,id,obj) => {
+  (col==='clientes'?C:B)[id] = obj; render();
+  if (db) { try { await db.doc(col+'/'+id).set(obj); } catch(e){ $('sync').textContent='Erro ao salvar: '+(e.message||e); } }
+  else local.save();
+};
+const del = async (col,id) => {
+  delete (col==='clientes'?C:B)[id]; render();
+  if (db) { try { await db.doc(col+'/'+id).delete(); } catch(e){ $('sync').textContent='Erro ao apagar'; } }
+  else local.save();
+};
+
+/* ---------- regras de negócio ---------- */
+const st = b => b.pago ? 'pago' : (b.venc < today() ? 'atrasado' : 'aberto');
+const pill = s => ({pago:'<span class="pill p-ok">Pago</span>',atrasado:'<span class="pill p-bad">Atrasado</span>',aberto:'<span class="pill p-wait">Em aberto</span>'}[s]);
+const cname = id => C[id]?.nome || 'Cliente removido';
+const wa = (fone,txt) => { let n=String(fone||'').replace(/\D/g,''); if(n && !n.startsWith('55')) n='55'+n; return 'https://wa.me/'+n+'?text='+encodeURIComponent(txt); };
+
+/* ---------- render ---------- */
+function render(){
+  const bs = Object.entries(B), now = ym(today());
+  const mes = bs.filter(([,b])=>ym(b.venc)===now);
+  const recMes = bs.filter(([,b])=>b.pago && ym(b.pagoEm||b.venc)===now).reduce((s,[,b])=>s+ +b.valor,0);
+  const aRec = mes.filter(([,b])=>!b.pago).reduce((s,[,b])=>s+ +b.valor,0);
+  const atr = bs.filter(([,b])=>st(b)==='atrasado');
+  const ativos = Object.values(C).filter(c=>c.status==='Ativo');
+  const mrr = ativos.reduce((s,c)=>s+ +(c.mensal||0),0);
+  $('kpis').innerHTML = [
+    ['Recebido no mês',brl(recMes),'ok'],['A receber no mês',brl(aRec),''],
+    ['Atrasado',brl(atr.reduce((s,[,b])=>s+ +b.valor,0))+' · '+atr.length,atr.length?'bad':''],
+    ['Receita mensal fixa',brl(mrr),''],['Clientes ativos',ativos.length,'']
+  ].map(([l,v,c])=>`<div class="k ${c}"><span>${l}</span><b>${esc(v)}</b></div>`).join('');
+
+  const lim = new Date(); lim.setDate(lim.getDate()+10);
+  const limS = lim.getFullYear()+'-'+pad(lim.getMonth()+1)+'-'+pad(lim.getDate());
+  const prox = bs.filter(([,b])=>!b.pago && b.venc<=limS).sort((a,b)=>a[1].venc.localeCompare(b[1].venc));
+  $('prox').innerHTML = prox.length ? tableB(prox) : '<p class="empty">Nada vencendo nos próximos 10 dias.</p>';
+
+  const months = []; const d=new Date(); d.setDate(1);
+  for(let i=5;i>=0;i--){ const x=new Date(d.getFullYear(),d.getMonth()-i,1); months.push(x.getFullYear()+'-'+pad(x.getMonth()+1)); }
+  const tot = months.map(m=>bs.filter(([,b])=>b.pago && ym(b.pagoEm||b.venc)===m).reduce((s,[,b])=>s+ +b.valor,0));
+  const mx = Math.max(...tot,1);
+  $('bars').innerHTML = months.map((m,i)=>`<div><span>${m.slice(5)}/${m.slice(2,4)}</span><i style="width:${Math.max(tot[i]/mx*100,1)}%"></i><s>${brl(tot[i])}</s></div>`).join('');
+
+  const q = $('qc').value.toLowerCase();
+  const cs = Object.entries(C).filter(([,c])=>(c.nome+' '+(c.negocio||'')).toLowerCase().includes(q)).sort((a,b)=>a[1].nome.localeCompare(b[1].nome));
+  $('listC').innerHTML = cs.length ? `<table class="stack"><thead><tr><th>Cliente</th><th>Serviço</th><th>Situação</th><th class="n">Mensalidade</th><th>Em aberto</th><th></th></tr></thead><tbody>${cs.map(([id,c])=>{
+    const ab = bs.filter(([,b])=>b.cliente===id && !b.pago).reduce((s,[,b])=>s+ +b.valor,0);
+    return `<tr><td><b>${esc(c.nome)}</b><br><small style="color:var(--mute)">${esc(c.negocio)}</small></td><td>${esc(c.plano)}</td><td><span class="pill ${c.status==='Ativo'?'p-ok':c.status==='Em negociação'?'p-wait':'p-off'}">${esc(c.status)}</span></td><td class="n">${c.mensal?brl(c.mensal)+' · dia '+esc(c.dia||'-'):'-'}</td><td class="n">${ab?brl(ab):'-'}</td><td><div class="acts">${c.fone?`<a class="btn sm" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(wa(c.fone,'Olá, '+c.nome+'!'))}" target="_blank" rel="noopener">WhatsApp</a>`:''}<button class="sm" data-ec="${esc(id)}">Editar</button><button class="sm" data-dc="${esc(id)}">Apagar</button></div></td></tr>`;}).join('')}</tbody></table>`
+    : '<p class="empty">Nenhum cliente ainda. Clique em "Novo cliente" para começar.</p>';
+
+  const f = $('fc').value;
+  const lb = bs.filter(([,b])=>f==='todas'||(f==='pagas'&&b.pago)||(f==='abertas'&&!b.pago)||(f==='atrasadas'&&st(b)==='atrasado'))
+    .sort((a,b)=>f==='pagas'?b[1].venc.localeCompare(a[1].venc):a[1].venc.localeCompare(b[1].venc));
+  $('listB').innerHTML = lb.length ? tableB(lb) : '<p class="empty">Nenhuma cobrança neste filtro.</p>';
+  $('b_cli').innerHTML = Object.entries(C).sort((a,b)=>a[1].nome.localeCompare(b[1].nome)).map(([id,c])=>`<option value="${esc(id)}">${esc(c.nome)}</option>`).join('');
+}
+function tableB(rows){
+  return `<table class="stack"><thead><tr><th>Cliente</th><th>Descrição</th><th>Vencimento</th><th class="n">Valor</th><th>Status</th><th></th></tr></thead><tbody>${rows.map(([id,b])=>{
+    const s = st(b), c = C[b.cliente];
+    const txt = `Olá, ${c?.nome||''}! Passando para lembrar da ${b.desc||'cobrança'} no valor de ${brl(b.valor)}, com vencimento em ${brDate(b.venc)}. Qualquer dúvida, estou à disposição. Obrigado!`;
+    return `<tr><td>${esc(cname(b.cliente))}</td><td>${esc(b.desc)}</td><td>${brDate(b.venc)}</td><td class="n">${brl(b.valor)}</td><td>${pill(s)}</td><td><div class="acts">${
+      b.pago ? `<button class="sm" data-un="${esc(id)}">Desfazer</button>` : `<button class="sm pri" data-pay="${esc(id)}">Recebi</button>${c?.fone?`<a class="btn sm" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(wa(c.fone,txt))}" target="_blank" rel="noopener">Cobrar</a>`:''}`
+    }<button class="sm" data-db="${esc(id)}">Apagar</button></div></td></tr>`;}).join('')}</tbody></table>`;
+}
+
+/* ---------- abas ---------- */
+const go = v => { document.querySelectorAll('.v').forEach(s=>s.classList.toggle('on',s.id===v)); document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v)); };
+$('tabs').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) go(b.dataset.v); });
+
+/* ---------- clientes ---------- */
+const CF = ['nome','negocio','fone','email','plano','status','mensal','dia','obs'];
+let editC = null;
+const openC = id => { editC = id; const c = C[id]||{status:'Ativo'}; CF.forEach(k=>$('c_'+k).value=c[k]??''); if(!id) $('c_status').value='Ativo',$('c_plano').selectedIndex=0; $('tC').textContent=id?'Editar cliente':'Novo cliente'; $('dC').showModal(); };
+$('novoC').onclick = () => openC(null);
+$('dC').addEventListener('close',()=>{ if($('dC').returnValue!=='ok') return; const o={}; CF.forEach(k=>o[k]=$('c_'+k).value.trim()); o.criado=(C[editC]?.criado)||today(); put('clientes',editC||uid(),o); });
+$('qc').addEventListener('input',render);
+
+/* ---------- cobranças ---------- */
+$('novaB').onclick = () => { if(!Object.keys(C).length){ go('clientes'); openC(null); return; } $('fB').reset(); $('b_venc').value=today(); $('dB').showModal(); };
+$('dB').addEventListener('close',()=>{ if($('dB').returnValue!=='ok') return; put('cobrancas',uid(),{cliente:$('b_cli').value,desc:$('b_desc').value.trim(),valor:+$('b_valor').value||0,venc:$('b_venc').value,pago:false}); });
+$('fc').addEventListener('change',render);
+$('gerar').onclick = () => {
+  const now = ym(today()); let n = 0;
+  Object.entries(C).forEach(([id,c])=>{
+    if(c.status!=='Ativo' || !(+c.mensal)) return;
+    const desc = 'Mensalidade '+now.slice(5)+'/'+now.slice(0,4);
+    if(Object.values(B).some(b=>b.cliente===id && b.desc===desc)) return;
+    put('cobrancas',uid(),{cliente:id,desc,valor:+c.mensal,venc:now+'-'+pad(Math.min(+c.dia||10,28)),pago:false}); n++;
+  });
+  $('sync').textContent = n ? n+' mensalidade(s) criada(s)' : 'Mensalidades deste mês já existem';
+};
+
+document.addEventListener('click',e=>{
+  const t = e.target.closest('button'); if(!t) return;
+  const d = t.dataset;
+  if(d.go) go(d.go);
+  if(d.ec) openC(d.ec);
+  if(d.dc && confirmDel(t)) del('clientes',d.dc);
+  if(d.db && confirmDel(t)) del('cobrancas',d.db);
+  if(d.pay) put('cobrancas',d.pay,{...B[d.pay],pago:true,pagoEm:today()});
+  if(d.un) { const {pagoEm,...r}=B[d.un]; put('cobrancas',d.un,{...r,pago:false}); }
+});
+function confirmDel(btn){ if(btn.dataset.sure) return true; btn.dataset.sure=1; btn.textContent='Confirmar?'; setTimeout(()=>{ if(btn.isConnected){ delete btn.dataset.sure; btn.textContent='Apagar'; } },3000); return false; }
+
+/* ---------- consultor ---------- */
+const MODOS = {
+  contador:{sug:['Quanto pago de DAS no MEI de serviços?','Qual CNAE uso para criar sites?','Quando passo do limite do MEI?','Como emito nota fiscal de serviço?','Mensalidade recorrente: como declarar?'],
+    sys:'Você é o contador de um pequeno negócio brasileiro que cria sites, páginas e aplicativos para comércios e cobra projeto + mensalidade. Responda em português do Brasil, simples e direto: primeiro a resposta em uma frase, depois a regra (cite lei/norma e órgão: Receita Federal, Simples Nacional, prefeitura para ISS), depois os passos práticos e o risco de ignorar. Use números reais e atuais (limite do MEI, valor do DAS, prazos da DASN-SIMEI) e diga a data/fonte. Se não tiver certeza, diga. Diga quando precisa de contador humano. Não concorde por padrão; aponte riscos primeiro.'},
+  juridico:{sug:['O cliente parou de pagar. Posso tirar o site do ar?','O que não pode faltar no meu contrato?','Freelancer todo mês gera vínculo?','Quem é dono do código e do domínio?','Loja virtual: o que o CDC exige?'],
+    sys:'Você é o consultor jurídico de um pequeno negócio brasileiro que cria sites, páginas e aplicativos para comércios e cobra projeto + mensalidade. Áreas: CDC e Decreto 7.962/2013, contratos de prestação de serviço (Código Civil), LGPD, Marco Civil, direitos autorais e software (Leis 9.610 e 9.609), trabalhista (CLT, terceirização, freelancer/PJ). Responda em português do Brasil, sem juridiquês: resposta em uma frase, depois a lei com artigo (se não tiver certeza do artigo, diga), passos práticos e risco. Diga quando precisa de advogado. Não concorde por padrão; aponte riscos primeiro.'}
+};
+let modo = 'contador', hist = { contador:[], juridico:[] }, sample = null, busy = false;
+const drawSug = () => $('sug').innerHTML = MODOS[modo].sug.map(s=>`<button class="sm" data-s="${esc(s)}">${esc(s)}</button>`).join('');
+const drawChat = () => {
+  $('chat').innerHTML = hist[modo].map(m=>`<div class="msg ${m.role==='user'?'me':'ai'}">${esc(m.content)}${m.src?.length?`<div class="src">Fontes: ${m.src.filter(s=>/^https?:/.test(s.url)).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title||s.url)}</a>`).join(' · ')}</div>`:''}</div>`).join('') || '<p class="empty">Escolha uma pergunta acima ou escreva a sua.</p>';
+  $('chat').scrollTop = 1e9;
+};
+$('modo').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; modo=b.dataset.m; [...$('modo').children].forEach(x=>x.setAttribute('aria-pressed',x===b)); drawSug(); drawChat(); });
+$('sug').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b){ $('q').value=b.dataset.s; ask(); } });
+$('ask').addEventListener('submit',e=>{ e.preventDefault(); ask(); });
+async function ask(){
+  const q = $('q').value.trim(); if(!q || busy) return;
+  if(!sample){ $('aiNote').textContent='O consultor não está disponível nesta visualização. Abra a página no claude.ai.'; return; }
+  busy = true; $('q').value=''; const h = hist[modo]; h.push({role:'user',content:q});
+  const out = {role:'assistant',content:'Pensando…'}; h.push(out); drawChat();
+  const ativos = Object.values(C).filter(c=>c.status==='Ativo');
+  const lista = Object.entries(C).map(([id,c])=>{ const ab=Object.values(B).filter(b=>b.cliente===id&&!b.pago); return `- ${c.nome}${c.negocio?' ('+c.negocio+')':''}: ${c.plano}, ${c.status}, mensalidade ${brl(c.mensal)} dia ${c.dia||'-'}, em aberto ${brl(ab.reduce((s,b)=>s+ +b.valor,0))}${ab.some(b=>st(b)==='atrasado')?' (ATRASADO)':''}${c.obs?'. Notas: '+c.obs:''}`; }).join('\n');
+  const ctx = `\n\nDados do meu painel: ${ativos.length} clientes ativos, receita mensal fixa ${brl(ativos.reduce((s,c)=>s+ +(c.mensal||0),0))}.\nClientes:\n${lista||'nenhum cadastrado'}\nUse esses dados quando a pergunta for sobre um cliente.`;
+  const msgs = [{role:'user',content:MODOS[modo].sys+ctx+'\n\nPergunta: '+h[0].content}, ...h.slice(1,-1)];
+  if(h.length>2) msgs.length=0, msgs.push({role:'user',content:MODOS[modo].sys+ctx}, {role:'assistant',content:'Entendido. Qual a dúvida?'}, ...h.slice(0,-1));
+  try{
+    const lim = await sample.limits?.().catch(()=>({})) || {};
+    const r = await sample(msgs,{modelTier:'default',cache:false,webSearch:!!lim.webSearch,onText:({text})=>{ out.content=text; drawChat(); }});
+    out.content = r.text; out.src = r.sources || [];
+  }catch(e){ out.content = e.code==='rate_limited' ? 'Muitas perguntas seguidas. Espere um pouco e tente de novo.' : e.code==='not_granted' ? 'O consultor precisa de permissão para responder.' : 'Não consegui responder agora. ' + (e.message||''); }
+  busy = false; drawChat();
+}
+drawSug(); drawChat();
+
+/* ---------- inicialização ---------- */
+local.load(); render();
+(async () => {
+  const cl = window.claude;
+  if(!cl){ $('sync').textContent='Salvo só neste navegador'; return; }
+  cl.use('sample').then(s=>{ sample=s; });
+  db = await cl.use('db');
+  if(!db){ $('sync').textContent='Salvo só neste navegador'; return; }
+  const t = setTimeout(()=>$('sync').textContent='Demorando para carregar…',10000);
+  const sub = (col,store) => db.collection(col).onSnapshot(snap=>{
+    clearTimeout(t);
+    if(snap.metadata?.fromCache && !snap.docs.length) return;
+    for(const k in store) delete store[k];
+    snap.docs.forEach(d=>store[d.id]={...d.data()});
+    $('sync').textContent='Salvo na nuvem';
+    render();
+  }, err=>{ clearTimeout(t); $('sync').textContent='Erro ao carregar: '+(err.message||err); });
+  sub('clientes',C); sub('cobrancas',B);
+})();
+}
+</script>
+</body>
+</html>

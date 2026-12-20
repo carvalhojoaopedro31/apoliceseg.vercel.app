@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vitrine digital</title>
+<meta name="claude:search" content="Site comercial de um estúdio que cria sites, landing pages e aplicativos para comércios. Mostra modelos de layout para restaurante, salão, loja, clínica, academia e oficina, explica o que cada página faz e termina com um formulário que abre o WhatsApp com o pedido pronto. Visual cobalto, branco e preto, estilo ficha técnica.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0b0f,#eef0f8);--mute:light-dark(#4a4f63,#a9b0c8);--zone:light-dark(#eef2ff,#121833);--line:light-dark(#d6ddf5,#26305a);--co:#1240e0;--ac:#ff5a1f;--card:light-dark(#fff,#0f1530)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5.4vw,56px);font-weight:700}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:600}
+h3{font-size:19px;font-weight:600}
+p{margin:0}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.lead{font-size:18px;color:var(--mute);max-width:62ch;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font:600 16px Inter,sans-serif}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.b1{background:var(--ac);color:#fff}.b1:hover{filter:brightness(1.08)}
+.b2{border-color:currentColor;background:none;color:inherit}
+/* topo */
+header{position:sticky;top:0;z-index:20;background:var(--co);color:#fff}
+header .w{display:flex;align-items:center;gap:20px;height:64px}
+.logo{font:700 20px "Space Grotesk",sans-serif;text-decoration:none;margin-right:auto}
+.logo b{color:#ffb59a}
+nav{display:flex;gap:22px}nav a{text-decoration:none;font-weight:500;opacity:.9}nav a:hover{opacity:1;text-decoration:underline}
+header .btn{min-height:42px;padding:0 16px}
+@media(max-width:860px){nav{display:none}}
+/* hero */
+.hero{background:var(--co);color:#fff;padding:40px 0 80px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center}
+.hero .lead{color:#dfe6ff}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chips span{background:rgba(255,255,255,.14);padding:6px 12px;border-radius:99px;font-size:14px}
+@media(max-width:900px){.hero .w{grid-template-columns:minmax(0,1fr)}}
+/* mockup devices */
+.stage{position:relative;min-height:420px}
+.lap{background:#0b0b0f;border-radius:14px;padding:10px 10px 18px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.scr{background:#fff;border-radius:6px;overflow:hidden;color:#111;aspect-ratio:16/10}
+.phone{position:absolute;right:-6px;bottom:-30px;width:34%;background:#0b0b0f;border-radius:26px;padding:8px;box-shadow:0 24px 50px rgba(0,0,0,.4)}
+.phone .scr{aspect-ratio:9/19;border-radius:20px}
+.m-nav{display:flex;align-items:center;gap:6px;padding:7px 10px;font:600 9px Inter}
+.m-nav i{flex:1}.m-nav s{width:22px;height:5px;border-radius:3px;background:currentColor;opacity:.3;text-decoration:none}
+.m-hero{padding:14px 12px;display:grid;gap:6px}
+.m-t{height:10px;border-radius:3px;background:currentColor}
+.m-l{height:5px;border-radius:3px;background:currentColor;opacity:.25}
+.m-b{width:60px;height:14px;border-radius:5px;margin-top:4px}
+.m-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 12px 12px}
+.m-grid div{aspect-ratio:1;border-radius:6px}
+/* sections */
+.zone{background:var(--zone)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:36px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.card p{color:var(--mute);margin-top:8px}
+.card ul{margin:12px 0 0;padding-left:18px;color:var(--mute)}
+.ico{width:44px;height:44px;border-radius:10px;background:var(--co);display:grid;place-items:center;margin-bottom:14px}
+.ico svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* modelos */
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-top:30px;padding-bottom:6px}
+.tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Inter;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--co);border-color:var(--co);color:#fff}
+.model{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center;margin-top:28px}
+@media(max-width:900px){.model{grid-template-columns:minmax(0,1fr)}}
+.model .lap .scr{aspect-ratio:16/10.5}
+.pages{display:grid;gap:10px;margin-top:18px}
+.pages div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.pages b{font-family:"Space Grotesk";font-weight:600}
+.pages span{color:var(--mute)}
+.tag{display:inline-block;margin-top:18px;background:var(--ac);color:#fff;font-size:14px;font-weight:600;padding:6px 12px;border-radius:8px}
+/* como funciona */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0;margin-top:36px;border-top:3px solid var(--co)}
+.steps div{padding:22px 20px 0 0}
+.steps b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--co);color:#fff;font:700 17px "Space Grotesk";margin-top:-42px;margin-bottom:16px;border:4px solid var(--bg)}
+.steps p{color:var(--mute);margin-top:6px}
+/* ideia */
+.idea{background:#0b0b0f;color:#fff}
+.idea .w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center}
+.idea .lead{color:#c6cbe0}
+@media(max-width:760px){.idea .w{grid-template-columns:minmax(0,1fr)}}
+/* form */
+.contact .w{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px}
+@media(max-width:900px){.contact .w{grid-template-columns:minmax(0,1fr)}}
+form{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px Inter,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.plans label{font-weight:500;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:48px;cursor:pointer}
+.plans input{width:20px;min-height:20px;accent-color:var(--co)}
+.ok{display:none;padding:14px;border-radius:10px;background:var(--zone);font-weight:500}
+.direct{display:grid;gap:12px;margin-top:26px}
+.direct a{display:flex;gap:12px;align-items:center;text-decoration:none;font-weight:600;padding:14px 16px;border:1px solid var(--line);border-radius:12px;min-height:56px}
+.direct small{display:block;font-weight:400;color:var(--mute)}
+.faq details{border-top:1px solid var(--line);padding:16px 0}
+.faq summary{cursor:pointer;font:600 18px "Space Grotesk";min-height:32px}
+.faq p{color:var(--mute);margin-top:10px;max-width:70ch}
+footer{background:var(--co);color:#dfe6ff;padding:36px 0;font-size:15px}
+footer .w{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.fab svg{width:32px;height:32px;fill:#fff}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header><div class="w">
+  <a class="logo" href="#topo">Vitrine<b>.</b>digital</a>
+  <nav><a href="#servicos">O que fazemos</a><a href="#modelos">Modelos</a><a href="#como">Como funciona</a><a href="#contato">Contato</a></nav>
+  <a class="btn b1" href="#contato">Quero o meu</a>
+</div></header>
+
+<section class="hero" id="topo"><div class="w">
+  <div>
+    <h1>Seu comércio com site e app que trazem cliente todo dia</h1>
+    <p class="lead">Criamos sites, páginas de venda e aplicativos sob medida para o seu negócio. Escolha um modelo, diga o que precisa e a gente monta do seu jeito, com a sua marca, cores e fotos.</p>
+    <div class="row">
+      <a class="btn b1" href="#modelos">Ver modelos</a>
+      <a class="btn b2" href="#contato">Falar com a gente</a>
+    </div>
+    <div class="chips"><span>Funciona no celular</span><span>Botão de WhatsApp</span><span>Aparece no Google</span><span>Você pede, a gente ajusta</span></div>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <div class="lap"><div class="scr" id="heroLap"></div></div>
+    <div class="phone"><div class="scr" id="heroPhone"></div></div>
+  </div>
+</div></section>
+
+<section id="servicos"><div class="w">
+  <h2>Tudo que o seu negócio precisa para vender online</h2>
+  <p class="lead">Do cartão de visita digital ao aplicativo completo. Você escolhe por onde começar e cresce quando quiser.</p>
+  <div class="grid3" id="svc"></div>
+</div></section>
+
+<section class="zone" id="modelos"><div class="w">
+  <h2>Modelos prontos para começar</h2>
+  <p class="lead">São pontos de partida. Cores, textos, fotos, seções e funções mudam como você quiser.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="model" id="model"></div>
+</div></section>
+
+<section id="como"><div class="w">
+  <h2>Do primeiro contato ao site no ar em 4 passos</h2>
+  <div class="steps">
+    <div><b>1</b><h3>Você conta a ideia</h3><p>Pelo formulário ou WhatsApp. Pode ser só um rascunho.</p></div>
+    <div><b>2</b><h3>A gente propõe</h3><p>Montamos o plano ideal para o seu negócio e te apresentamos.</p></div>
+    <div><b>3</b><h3>Criamos juntos</h3><p>Você acompanha e pede ajustes até ficar com a sua cara.</p></div>
+    <div><b>4</b><h3>No ar e cuidado</h3><p>Publicamos e seguimos com você em atualizações e suporte.</p></div>
+  </div>
+</div></section>
+
+<section class="idea"><div class="w">
+  <div>
+    <h2>Tem uma ideia diferente? Pede que a gente vê</h2>
+    <p class="lead">Agenda online, cardápio com pedido, área do cliente, catálogo, sistema interno, app próprio. Se não está aqui, conta pra gente: avaliamos e dizemos como dá para fazer.</p>
+  </div>
+  <a class="btn b1" href="#contato" id="ideaBtn">Contar minha ideia</a>
+</div></section>
+
+<section class="contact" id="contato"><div class="w">
+  <div>
+    <h2>Vamos montar o seu?</h2>
+    <p class="lead">Preencha em 1 minuto. A gente entra em contato para entender o seu negócio e apresentar a melhor proposta.</p>
+    <div class="direct">
+      <a id="wppLink" href="#" target="_blank" rel="noopener"><svg width="28" height="28" viewBox="0 0 24 24" fill="#25d366"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg><span>WhatsApp<small id="wppTxt"></small></span></a>
+      <a id="mailLink" href="#"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1240e0" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>E-mail<small id="mailTxt"></small></span></a>
+    </div>
+  </div>
+  <form id="f" novalidate>
+    <div class="two">
+      <label>Seu nome<input id="nome" required autocomplete="name"></label>
+      <label>Nome do negócio<input id="negocio" autocomplete="organization"></label>
+    </div>
+    <div class="two">
+      <label>WhatsApp<input id="fone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="(15) 99999-9999"></label>
+      <label>E-mail<input id="email" type="email" autocomplete="email"></label>
+    </div>
+    <label>Tipo de negócio<select id="ramo"></select></label>
+    <div><b style="font-size:15px">O que você quer</b>
+      <div class="plans" id="plans" style="margin-top:8px"></div>
+    </div>
+    <label>Conte sua ideia (opcional)<textarea id="ideia" placeholder="Ex.: quero que o cliente veja o cardápio e faça o pedido pelo WhatsApp"></textarea></label>
+    <button class="btn b1" type="submit">Enviar pelo WhatsApp</button>
+    <p class="ok" id="ok" role="status"></p>
+  </form>
+</div></section>
+
+<section class="zone faq"><div class="w">
+  <h2>Perguntas comuns</h2>
+  <div style="margin-top:24px" id="faq"></div>
+</div></section>
+
+<footer><div class="w">
+  <span>Vitrine.digital · sites, páginas e apps para comércios</span>
+  <span>Os modelos são ilustrativos e totalmente personalizáveis.</span>
+</div></footer>
+
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg></a>
+
+<script>
+{
+/* ===== CONFIGURE AQUI ===== */
+const WPP = '5515999999999';          // seu número: 55 + DDD + número, só dígitos
+const EMAIL = 'contato@seudominio.com.br';
+/* ========================== */
+
+const $ = i => document.getElementById(i);
+const fmt = n => n.replace(/^55(\d{2})(\d{5})(\d{4})$/, '($1) $2-$3');
+const wa = t => 'https://wa.me/' + WPP + '?text=' + encodeURIComponent(t);
+$('wppTxt').textContent = fmt(WPP);
+$('mailTxt').textContent = EMAIL;
+$('mailLink').href = 'mailto:' + EMAIL;
+$('wppLink').href = $('fab').href = wa('Olá! Vi a vitrine de modelos e quero saber mais sobre um site/app para o meu negócio.');
+
+const I = {
+  site:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/>',
+  land:'<path d="M4 4h16v6H4zM4 14h7v6H4zM15 14h5v6h-5z"/>',
+  shop:'<path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/>',
+  app:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+  cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  care:'<path d="M12 3v3M12 18v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/>'
+};
+const svc = [
+  ['site','Site institucional','Sua empresa apresentada com credibilidade: quem você é, o que faz, onde fica e como falar com você.',['Páginas de início, sobre, serviços e contato','Mapa, horários e botão de WhatsApp','Pronto para aparecer no Google']],
+  ['land','Página de vendas','Uma página focada em uma oferta ou campanha, feita para transformar visita em contato.',['Ideal para anúncios no Instagram e Google','Formulário que chega direto no seu WhatsApp','Rápida no celular']],
+  ['shop','Loja virtual e catálogo','Mostre seus produtos com fotos, preços e pedido fácil, por carrinho ou pelo WhatsApp.',['Catálogo por categorias','Pedido pelo WhatsApp ou pagamento online','Você atualiza os produtos']],
+  ['app','Aplicativo','App com a sua marca para fidelizar: pedidos, agendamentos, pontos e avisos para o cliente.',['Android e iPhone','Notificações de promoções','Área do cliente']],
+  ['cal','Agenda e reservas','O cliente escolhe o horário sozinho, a qualquer hora, sem você parar o atendimento.',['Horários livres em tempo real','Lembrete automático para o cliente','Ótimo para salões, clínicas e estúdios']],
+  ['care','Cuidado contínuo','Depois de pronto, seguimos juntos: atualizações, novas seções e suporte quando precisar.',['Ajustes de texto, foto e oferta','Site sempre no ar e seguro','Relatório de visitas']]
+];
+$('svc').innerHTML = svc.map(([i,t,d,l]) => `<div class="card"><div class="ico"><svg viewBox="0 0 24 24">${I[i]}</svg></div><h3>${t}</h3><p>${d}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+/* modelos: cores [fundo topo, texto topo, destaque, bloco] */
+const models = [
+  {k:'Restaurante', c:['#2b1a12','#fff','#e8a33d','#f3e6d6'], name:'Sabor da Casa', pages:[['Início','Foto do prato, horário e botão "Pedir agora"'],['Cardápio','Pratos por categoria com foto e descrição'],['Pedido','Cliente monta o pedido e envia pelo WhatsApp'],['Onde estamos','Mapa, delivery e retirada']]},
+  {k:'Salão e beleza', c:['#f6dfe4','#3a1d27','#c2406b','#fbeef1'], name:'Studio Bela', pages:[['Início','Visual elegante com os serviços em destaque'],['Serviços','Cortes, unhas, estética, com duração'],['Agendar','Cliente escolhe profissional e horário'],['Galeria','Antes e depois dos trabalhos']]},
+  {k:'Loja', c:['#111','#fff','#16a34a','#eef0f3'], name:'Loja Nova', pages:[['Vitrine','Lançamentos e promoções na primeira tela'],['Produtos','Filtros por tamanho, cor e categoria'],['Carrinho','Compra pelo site ou pelo WhatsApp'],['Trocas','Política clara que passa confiança']]},
+  {k:'Clínica', c:['#0e6b74','#fff','#21b5a5','#e6f4f3'], name:'Clínica Vida', pages:[['Início','Especialidades e botão de agendamento'],['Equipe','Profissionais com foto e formação'],['Convênios','Lista de planos atendidos'],['Agendar','Pedido de consulta em poucos toques']]},
+  {k:'Academia', c:['#0b0b0f','#fff','#facc15','#1d1d24'], name:'Força Total', pages:[['Início','Energia, fotos do espaço e aula experimental'],['Modalidades','Musculação, funcional, lutas, horários'],['Planos','Opções apresentadas com clareza'],['App do aluno','Treino, check-in e avisos']]},
+  {k:'Oficina e serviços', c:['#1240e0','#fff','#ff5a1f','#eef2ff'], name:'Auto Center', pages:[['Início','Serviços principais e orçamento rápido'],['Serviços','Mecânica, elétrica, revisão'],['Orçamento','Formulário com foto do problema'],['Avaliações','Espaço para mostrar a opinião de clientes']]},
+  {k:'App delivery', c:['#ff5a1f','#fff','#111','#fff1ea'], name:'Pede Já', app:true, pages:[['Início','Categorias e ofertas do dia'],['Produto','Foto, opções e adicionais'],['Pedido','Acompanhamento em tempo real'],['Fidelidade','Pontos e cupons para voltar a comprar']]}
+];
+
+const screen = (m, phone) => {
+  const [b,t,a,z] = m.c, dark = z === '#1d1d24';
+  const tile = `<div style="background:${dark?'#2a2a33':z}"></div>`;
+  return `<div style="height:100%;background:${dark?'#141419':'#fff'};color:${dark?'#fff':'#111'}">
+    <div class="m-nav" style="background:${b};color:${t}"><span>${m.name}</span><i></i>${phone?'<s></s>':'<s></s><s></s><s></s>'}</div>
+    <div class="m-hero" style="background:${b};color:${t};padding-bottom:${phone?18:22}px">
+      <div class="m-t" style="width:${phone?80:55}%"></div><div class="m-t" style="width:${phone?60:40}%"></div>
+      <div class="m-l" style="width:70%"></div><div class="m-l" style="width:50%"></div>
+      <div class="m-b" style="background:${a}"></div>
+    </div>
+    <div style="padding:10px 12px 6px"><div class="m-l" style="width:30%;opacity:.5;background:currentColor"></div></div>
+    <div class="m-grid" style="grid-template-columns:repeat(${phone?2:3},1fr)">${tile.repeat(phone?4:6)}</div>
+  </div>`;
+};
+
+let cur = 0;
+const show = i => {
+  cur = i; const m = models[i];
+  [...$('tabs').children].forEach((b,j) => b.setAttribute('aria-selected', j===i));
+  $('model').innerHTML = `
+    <div class="stage" aria-hidden="true" style="min-height:0">
+      ${m.app ? `<div style="display:flex;gap:16px;justify-content:center">${[0,1].map(()=>`<div class="phone" style="position:static;width:42%"><div class="scr">${screen(m,1)}</div></div>`).join('')}</div>`
+              : `<div class="lap"><div class="scr">${screen(m)}</div></div><div class="phone" style="width:28%;bottom:-24px"><div class="scr">${screen(m,1)}</div></div>`}
+    </div>
+    <div>
+      <h3 style="font-size:26px">${m.k}</h3>
+      <div class="pages">${m.pages.map(([p,d])=>`<div><b>${p}</b><span>${d}</span></div>`).join('')}</div>
+      <span class="tag">100% personalizável</span>
+      <div style="margin-top:20px"><a class="btn b1" href="#contato" data-ramo="${m.k}">Quero um assim</a></div>
+    </div>`;
+};
+$('tabs').innerHTML = models.map((m,i)=>`<button role="tab" id="tab${i}">${m.k}</button>`).join('');
+$('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show([...$('tabs').children].indexOf(b)); });
+$('tabs').addEventListener('keydown', e => {
+  if (!/Arrow(Left|Right)/.test(e.key)) return;
+  const n = (cur + (e.key==='ArrowRight'?1:-1) + models.length) % models.length;
+  show(n); $('tab'+n).focus(); $('tab'+n).scrollIntoView({block:'nearest',inline:'nearest'});
+});
+$('model').addEventListener('click', e => { const a = e.target.closest('[data-ramo]'); if (a) $('ramo').value = a.dataset.ramo; });
+show(0);
+$('heroLap').innerHTML = screen(models[0]);
+$('heroPhone').innerHTML = screen(models[1],1);
+
+$('ramo').innerHTML = ['Escolha', ...models.filter(m=>!m.app).map(m=>m.k), 'Outro'].map((r,i)=>`<option ${i?'':'value=""'}>${r}</option>`).join('');
+const plans = ['Site institucional','Página de vendas','Loja ou catálogo','Aplicativo','Agenda online','Ainda não sei'];
+$('plans').innerHTML = plans.map((p,i)=>`<label><input type="checkbox" id="pl${i}" value="${p}">${p}</label>`).join('');
+$('ideaBtn').addEventListener('click', () => setTimeout(()=>$('ideia').focus(), 400));
+
+const faq = [
+  ['Os modelos são fixos?','Não. Eles servem de inspiração. Tudo pode mudar: cores, fotos, textos, seções e funções. Também criamos do zero.'],
+  ['Preciso entender de tecnologia?','Não. Você nos conta como funciona o seu negócio e nós cuidamos de toda a parte técnica.'],
+  ['Consigo atualizar depois?','Sim. Você pode pedir ajustes para a gente ou, se preferir, aprender a mudar textos e fotos sozinho.'],
+  ['Funciona no celular?','Sim. Tudo é feito pensando primeiro no celular, onde está a maioria dos seus clientes.'],
+  ['Como funciona o investimento?','Depende do que o seu negócio precisa. Depois de entender sua ideia, apresentamos uma proposta clara e com opções de pagamento.']
+];
+$('faq').innerHTML = faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+$('f').addEventListener('submit', e => {
+  e.preventDefault();
+  const nome = $('nome').value.trim(), fone = $('fone').value.trim();
+  if (!nome || !fone) { $('ok').style.display='block'; $('ok').textContent='Preencha seu nome e WhatsApp para a gente conseguir te chamar.'; (nome?$('fone'):$('nome')).focus(); return; }
+  const sel = [...$('plans').querySelectorAll('input:checked')].map(x=>x.value);
+  const msg = [`Olá! Quero um orçamento.`, `Nome: ${nome}`, $('negocio').value&&`Negócio: ${$('negocio').value}`, `WhatsApp: ${fone}`, $('email').value&&`E-mail: ${$('email').value}`, $('ramo').value&&`Tipo: ${$('ramo').value}`, sel.length&&`Quero: ${sel.join(', ')}`, $('ideia').value&&`Ideia: ${$('ideia').value}`].filter(Boolean).join('\n');
+  const url = wa(msg);
+  $('ok').style.display='block';
+  $('ok').innerHTML = 'Mensagem pronta. Se o WhatsApp não abriu, <a href="'+url+'" target="_blank" rel="noopener">toque aqui para enviar</a>.';
+  window.open(url,'_blank');
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
